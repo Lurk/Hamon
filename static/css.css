@@ -468,12 +468,13 @@ iframe.komoot {
 
 .pagination {
 	display: flex;
+	flex-wrap: wrap;
 	padding: 1rem;
 	margin: 2rem;
 	justify-content: center;
 }
 
-.pagination div {
+.pagination > * {
 	padding: 0.5rem 1rem;
 	border-radius: var(--border-radius);
 }

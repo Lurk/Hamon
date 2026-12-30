@@ -7,6 +7,19 @@
 <a href="{{- url -}}">{{- text -}}</a>
 {%- endmacro external_page -%}
 
+{%- macro tag_page(tag, num, text, rel="", label="") -%}
+{%- if num == 0 -%}
+  {%- set path = '/tag/' ~ tag ~ '.html' -%}
+  {%- set description = 'all posts with tag: ' ~ tag -%}
+{%- else -%}
+  {%- set display = num + 1 -%}
+  {%- set path = '/tag/' ~ tag ~ '/' ~ display ~ '.html' -%}
+  {%- set description = 'all posts with tag: ' ~ tag ~ ' page ' ~ display -%}
+{%- endif -%}
+<a href="{{- path -}}"{% if rel %} rel="{{- rel -}}"{% endif %}{% if label %} aria-label="{{- label -}}"{% endif %}>{{- text -}}</a>
+{{- add_page(path = path, template = "tag.html", title = tag, description = description, page_num = num) -}}
+{%- endmacro tag_page -%}
+
 {%- macro Icon(name) -%}
 {%- include "fragments/icon.html" -%}
 {%- endmacro -%}

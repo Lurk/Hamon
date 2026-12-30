@@ -13,40 +13,27 @@
     {%- include "components/post_card.html" -%}
   {%- endfor -%}
   </div>
-  {%- if slice.numbers | length > 1 -%}
-  <div class="pagination">
+  {%- if slice.total_slices > 1 -%}
+  {%- set current = slice.current_slice -%}
+  {%- set last = slice.total_slices - 1 -%}
+  <nav class="pagination" aria-label="Pagination">
+  {#- Bar only generates pages that are linked from somewhere, so every page must link to its neighbours. -#}
+  {%- if current > 0 -%}
+    {{- common::tag_page(tag=title, num=current - 1, text="‹", rel="prev", label="Previous page") -}}
+  {%- endif -%}
   {%- for num in slice.numbers -%}
     {%- if num.is_current -%}
-      <div class="current">
-      {{- num.display -}}
-      </div>
-    {%- else -%}
-      {%- if num.number == 0 -%}
-        <div>
-        {{- common::local_page(
-          path='/tag/' ~ title ~ '.html', 
-          template="tag.html", 
-          text=num.display, 
-          title=title, 
-          description='all posts with tag: ' ~ title, 
-          page_num=num.number
-        ) -}}
-        </div>
-      {%- else -%}
-        <div>
-        {{- common::local_page(
-          path='/tag/' ~ title ~ '/' ~ num.display ~ '.html', 
-          template="tag.html", 
-          text=num.display, 
-          title=title, 
-          description='all posts with tag: ' ~ title ~ ' page ' ~ num.display, 
-          page_num=num.number
-        ) -}}
-        </div>
-      {%- endif -%}
+      <span class="current" aria-current="page">{{- num.display -}}</span>
+    {%- elif num.number == 0 or num.number == last or num.number + 1 == current or num.number == current + 1 -%}
+      {{- common::tag_page(tag=title, num=num.number, text=num.display) -}}
+    {%- elif num.number + 2 == current or num.number == current + 2 -%}
+      <span class="gap">…</span>
     {%- endif -%}
   {%- endfor -%}
-  </div>
+  {%- if current < last -%}
+    {{- common::tag_page(tag=title, num=current + 1, text="›", rel="next", label="Next page") -}}
+  {%- endif -%}
+  </nav>
   {%- else -%}
   <div class="spacer"></div>
   {%- endif -%}
